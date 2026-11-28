@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomina</title>
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+</head>
+<body>
+    <h3 class="fw-bold fs-4 my-3">
+        Nomina
+    </h3>
+
+    <div class="horizontal-divider mb-3"></div>
+    
+    <div class="row">
+        <div class="col">
+            <label class="col-form-label">Inicio:</label>
+            <span>{{start}}</span>
+        </div>
+        <div class="col">
+            <label class="col-form-label">Fin:</label>
+            <span>{{end}}</span>
+        </div>
+    </div>
+    {% for employee,events in payroll.items() %}
+    <h5 class="mb-2 fw-bold">
+        {{ employee}} {{ events[0].lastname}}
+    </h5>
+    
+    <div class="row">
+        <div class="col-12">
+            <table class="table table-striped-columns">
+                <thead>
+                    <tr class="highlight">
+                        <th scope="col">Evento</th>
+                        <th scope="col">Actividad</th>
+                        <th scope="col">Comentarios</th>
+                        <th scope="col">Pago</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in events %}
+                    <tr>
+                        <td>{{ row.evento }}</td>
+                        <td>{{ row.actividad }}</td>
+                        <td>{{ row.comentarios }}</td>
+                        <td>{{ row.pago }}</td>
+                    </tr> 
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endfor %}
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <title>Sistema de Administracion de Produccion de EVentos</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+        <!-- Font icons -->
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <!-- Custom Styles -->
+         <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+         <!-- <link rel="stylesheet" href="./static/css/base.css"> -->
+         {% block CustomCSS %}{% endblock %}
+
+    </head>
+
+    <body>
+            <aside id="sidebar" class="menu">
+                <div class="logo-container p-4">
+                    <div class="sidebar-logo">
+                        <a href="#">Exodus</a>
+                    </div>
+                    <button id="btnClose" class="close-btn" type="button">
+                        <i id="icon" class='bx bx-x'></i>
+                    </button>
+                </div>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-item">
+                        <a href="{{ url_for('Home.index') }}" class="sidebar-link">
+                            <i class='bx bxs-home'></i>
+                            <span>Inicio</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse" data-bs-target="#persons" aria-expanded="false" aria-controls="persons">
+                            <i class='bx bxs-user-account' ></i>
+                            <span>Personas</span>
+                        </a>
+                        <ul id="persons" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                            <li class="sidebar-item">
+                                <a href="{{ url_for('Users.index') }}" class="sidebar-link">
+                                    Usuarios
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a href="{{ url_for('Employees.index') }}" class="sidebar-link">
+                                    Empleados
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a href="{{ url_for('Clients.index') }}" class="sidebar-link">
+                                    Clientes
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse" data-bs-target="#events" aria-expanded="false" aria-controls="events">
+                            <i class='bx bxs-calendar-event' ></i>
+                            <span>Eventos</span>
+                        </a>
+                        <ul id="events" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                            <li class="sidebar-item">
+                                <a href="{{ url_for('Events.index') }}" class="sidebar-link">
+                                    Calendario
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse" data-bs-target="#task" aria-expanded="false" aria-controls="task">
+                            <i class='bx bx-task'></i>
+                            <span>Administracion</span>
+                        </a>
+                        <ul id="task" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                            <li class="sidebar-item">
+                                <a href="{{ url_for('Payroll.index') }}" class="sidebar-link">
+                                    Nomina
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </aside>
+
+            <div class="main">
+                <nav class="navbar navbar-expand">
+                    <button id="btnOpen" class="open-btn" >
+                        <i class='bx bx-menu'></i>
+                    </button>
+                    <div id="navLogo" class="navbar-logo">
+                        <a href="#">Exodus</a>
+                    </div>
+                    <div class="navbar-collapse collapse">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item dropdown">
+                                <a href="#" data-bs-toggle="dropdown" class="nav-icon pe-md-0">
+                                    <img src="{{ url_for('static', filename='img/account.png') }}" class="avatar img-fluid" alt="">
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end rounded-0 border-0 shadow mt-3">
+                                    <a href="#" class="dropdown-item">
+                                        <i class='bx bx-data'></i>
+                                        <span>Reportes</span>
+                                    </a>
+                                    <a href="#" class="dropdown-item">
+                                        <i class='bx bx-cog'></i>
+                                        <span>Configuracion</span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="{{ url_for('Login.logout') }}" class="dropdown-item">
+                                        <i class='bx bx-log-out'></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <main class="content">
+                    {% with messages = get_flashed_messages(with_categories=true)%}
+                        {% if messages %}
+                            {% for category,message in messages %}
+                            <div class="alert {{ category }}" role="alert">
+                                <strong>{{ message }}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    <div class="container-fluid">
+                        {% block content %}{% endblock %}
+                    </div>
+                </main>
+
+                <footer>
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-6 text-start">
+                                <a href="#" class="text-body-secondary">
+                                    <strong>SAPEV</strong>
+                                </a>
+                            </div>
+                            <div class="col-6 text-end text-body-secondary d-none d-md-block">
+                                <ul class="list-inline mb-0">
+                                    <li class="list-inline-item">
+                                        <a href="#" class="text-body-secondary">Contacto</a>
+                                    </li>
+                                    <li class="list-inline-item">
+                                        <a href="#" class="text-body-secondary">Quienes somos</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        <!-- Bootstrap JavaScript Bundle (includes Popper) -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+        <!-- Custom Javascript -->
+        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+        {% block CustomScripts %}{% endblock %}
+    </body>
+</html>

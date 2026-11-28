@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{url_for('Users.index')}}"><i class='bx bx-arrow-back'></i>Volver a usuarios</a>
+    <h3 class="fw-bold fs-4 my-3">Editar Usuario</h3>
+    <form name="NewUserForm" class="col-12 col-md-6" method="POST" action="#">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="txtUserid" value="{{ user[0] }}">
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtUser" name="txtUser" placeholder="Usuario" value="{{ user[1] }}">
+            <label for="txtUser" class="form-label" >Usuario</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtFullname" name="txtFullname" placeholder="Nombre" value="{{ user[3] }}">
+            <label for="txtFullname" class="form-label">Nombre</label>
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-success">Actualizar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

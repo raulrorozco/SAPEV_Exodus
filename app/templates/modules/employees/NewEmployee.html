@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{url_for('Employees.index')}}"><i class='bx bx-arrow-back'></i>Volver a empleados</a>
+    <h3 class="fw-bold fs-4 my-3">Nuevo Empleado</h3>
+    <form name="NewEmployeeForm" class="col-12 col-md-6" method="POST" action="#">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtFirstname" name="txtFirstname" placeholder="Nombre" required>
+            <label for="txtFirstname" class="form-label" >Nombre(s)</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtLastname" name="txtLastname" placeholder="Apellido(s)" required>
+            <label for="txtLastname" class="form-label">Apellido(s)</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtCellphone" name="txtCellphone" placeholder="Telefono">
+            <label for="txtCellphone" class="form-label">Telefono</label>
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-success">Agregar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

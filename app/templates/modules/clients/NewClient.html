@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{url_for('Clients.index')}}"><i class='bx bx-arrow-back'></i>Volver a clientes</a>
+    <h3 class="fw-bold fs-4 my-3">Nuevo Cliente</h3>
+    <form name="NewClientForm" class="col-12 col-md-6" method="POST" action="#">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtClient" name="txtClient" placeholder="Cliente" required>
+            <label for="txtClient" class="form-label" >Cliente</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtContactname" name="txtContactname" placeholder="Nombre de contacto">
+            <label for="txtContactname" class="form-label">Nombre de contacto</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtCellphone" name="txtCellphone" placeholder="Telefono">
+            <label for="txtCellphone" class="form-label">Telefono</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtRFC" name="txtRFC" placeholder="RFC">
+            <label for="txtRFC" class="form-label">RFC</label>
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-success">Agregar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

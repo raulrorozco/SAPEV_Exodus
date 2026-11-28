@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <h3 class="fw-bold fs-4 my-3">Eventos</h3>
+    <a class="btn btn-light mb-3" href="{{url_for('Events.NewEvent')}}" role="button">
+        <i class='bx bx-calendar-plus'></i>
+        <span>Nuevo</span>
+    </a>
+    <div class="row">
+        <div class="col-12">
+            <div id='calendar'></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block CustomScripts %}
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar/index.global.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar/core/locales/es.global.js'></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const calendarEl = document.getElementById('calendar')
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: 'dayGridMonth',
+          titleFormat:{ year: 'numeric', month: 'short' }, 
+           headerToolbar: {
+                start: 'title',
+                center: '',
+                end: 'today prev,next'
+            },
+          locale: 'es',
+          height: 'auto',
+          contentHeight: 'auto',
+          events: [
+            {% for event in events %}
+                {
+                    id:'{{event.id}}',
+                    title:'{{event.title}}',
+                    start:'{{event.start}}',
+                    end:'{{event.end}}'
+                },
+            {% endfor %}
+          ],
+          eventMouseEnter: function(mouseEnterInfo) {
+                mouseEnterInfo.el.style.cursor = 'pointer';
+            },
+            eventClick: function(calEvent, jsEvent, view){
+                window.location = "{{url_for('Events.EventDetail')}}?eventid=" + calEvent.event.id;
+            }
+        })
+        calendar.render()
+      })
+</script>
+{% endblock %}

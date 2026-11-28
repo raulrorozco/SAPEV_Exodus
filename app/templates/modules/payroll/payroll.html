@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <h3 class="fw-bold fs-4 my-3">
+        Nomina
+    </h3>
+    <div class="row mb-3">
+        <form method="POST" action="{{ url_for('Payroll.index') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="row">
+                <div class="col-auto mb-3">
+                    <label for="txtStart" class="form-label">Fecha inicio</label>  
+                </div>
+                <div class="col-auto">
+                    <input type="date" class="form-control" id="txtStart" name="txtStart" placeholder="Fecha de inicio" required>
+                </div>
+                <div class="col-auto mb-3">
+                    <label for="txtEnd" class="form-label">Fecha fin</label>
+                </div>
+                <div class="col-auto">
+                    <input type="date" class="form-control" id="txtEnd" name="txtEnd" placeholder="Fecha de final" required>   
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-success">Buscar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    {% if payroll %}
+    <div class="horizontal-divider mb-3"></div>
+    
+    <div class="row">
+        <div class="col">
+            <label class="col-form-label">Inicio:</label>
+            <span id="dateStart">{{start}}</span>
+        </div>
+        <div class="col">
+            <label class="col-form-label">Fin:</label>
+            <span id="dateEnd">{{end}}</span>
+        </div>
+    </div>
+    {% for employee,events in payroll.items() %}
+    <h5 class="mb-2 fw-bold">
+        {{ employee}} {{ events[0].lastname}}
+    </h5>
+    
+    <div class="row">
+        <div class="col-12">
+            <table class="table table-striped-columns">
+                <thead>
+                    <tr class="highlight">
+                        <th scope="col">ID</th>
+                        <th scope="col">Evento</th>
+                        <th scope="col">Actividad</th>
+                        <th scope="col">Comentarios</th>
+                        <th scope="col">Pago</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in events %}
+                    <tr>
+                        <th scope="row">{{ row.id }}</th>
+                        <td>{{ row.evento }}</td>
+                        <td>{{ row.actividad }}</td>
+                        <td>{{ row.comentarios }}</td>
+                        <td>{{ row.pago }}</td>
+                    </tr> 
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endfor %}
+    <div class="row">
+        <form method="POST" action="{{ url_for('Payroll.addEmployeeEvent') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="txtStart" value="{{start}}">
+            <input type="hidden" name="txtEnd" value="{{end}}">
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <select class="form-select mb-3" id="slcEmployeeid" name="slcEmployeeid" aria-label="Seleccione empleado" required>
+                        <option value="" selected>Seleccione empleado</option>
+                        {% for row in employees %}
+                            <option value="{{ row[0] }}">{{ row[2] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <select class="form-select mb-3" id="slcEventid" name="slcEventid" aria-label="Seleccione evento" required>
+                        <option value="" selected>Seleccione evento</option>
+                        {% for row in events %}
+                            <option value="{{ row[0] }}">{{ row[1] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <select class="form-select mb-3" id="slcActivityid" name="slcActivityid" aria-label="Seleccione actividad" required>
+                        <option value="" selected>Seleccione actividad</option>
+                        {% for row in activities %}
+                            <option value="{{ row[0] }}">{{ row[1] }}</option>
+                        {% endfor %}
+                    </select>    
+                </div>
+                <div class="col-auto mb-3">
+                        <textarea type="text" class="form-control" id="txtComments" name="txtComments" placeholder="Comentarios" rows="1"></textarea>
+                </div>
+                <div class="col-auto mb-3">
+                        <input type="text" class="form-control" id="txtPay" name="txtPay" placeholder="Pago" required>
+                </div>
+                <div class="col-auto">
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-success">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="row">
+        <div class="col align-self-end">
+            <button type="button" class="btn btn-primary" id="btnPrint">Imprimir PDF</button>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block CustomScripts %}
+<script>
+    const boton = document.querySelector('#btnPrint');
+    const start = document.querySelector('#dateStart').innerText;
+    const end = document.querySelector('#dateEnd').innerText;
+
+    boton.addEventListener('click', function(evento) {
+            window.location = "{{url_for('Payroll.pdfPayroll')}}?start=" + start + "&end=" + end;
+    });
+</script>
+{% endblock %}

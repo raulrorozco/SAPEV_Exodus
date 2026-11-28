@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <h3 class="fw-bold fs-4 my-3">Clientes</h3>
+    <a class="btn btn-light mb-3" href="{{url_for('Clients.NewClient')}}" role="button">
+        <i class='bx bx-user-plus'></i>
+        <span>Nuevo</span>
+    </a>
+    <div class="row">
+        <div class="col-12 col-md-7">
+            <table class="table table-striped-columns">
+                <thead>
+                    <tr class="highlight">
+                        <th scope="col">ID</th>
+                        <th scope="col">Cliente</th>
+                        <th scope="col">Nombre de contacto</th>
+                        <th scope="col">Telefono</th>
+                        <th scope="col">RFC</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if clients %}
+                    {% for row in clients %}
+                    <tr>
+                        <th scope="row">{{ row[0] }}</th>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                        <td>{{ row[3] }}</td>
+                        <td>{{ row[4] }}</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" href="#" role="button">
+                                <span>Editar</span>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block CustomScripts %}
+<script>
+    const botones = document.querySelectorAll('.btn-primary');
+
+    botones.forEach(boton => {
+        boton.addEventListener('click', function(evento) {
+        // .closest('tr') busca hacia arriba el elemento <tr> más cercano
+        const fila = evento.target.closest('tr');
+        let valorCelda = fila.cells[0].innerText;
+        window.location = "{{url_for('Clients.EditClient')}}?clientid=" + valorCelda;
+        });
+    });
+</script>
+{% endblock %}
