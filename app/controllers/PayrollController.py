@@ -66,11 +66,9 @@ def pdfPayroll():
     start= request.args['start']
     end = request.args['end']
     payroll = PayrollService.getPayrollByDate(db,start,end)
-
     rendered = render_template('modules/payroll/pdfPayroll.html',payroll=payroll,start=start,end=end)
-    css = ['app/static/css/pdfPayroll.css']
     config = pdfkit.configuration(wkhtmltopdf=r'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe')
-    pdf = pdfkit.from_string(rendered,False,configuration=config,css=css)
+    pdf = pdfkit.from_string(rendered,False,configuration=config)
 
     response=make_response(pdf)
     response.headers['Content-Type'] = 'application/pdf'

@@ -7,19 +7,17 @@
     <div class="row mb-3">
         <form method="POST" action="{{ url_for('Payroll.index') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <div class="row">
-                <div class="col-auto mb-3">
-                    <label for="txtStart" class="form-label">Fecha inicio</label>  
-                </div>
-                <div class="col-auto">
+            <div class="row g-2 align-items-center">
+                <div class="form-floating col-auto mb-3">
                     <input type="date" class="form-control" id="txtStart" name="txtStart" placeholder="Fecha de inicio" required>
+                    <label for="txtStart" class="form-label">Fecha inicio</label>
                 </div>
-                <div class="col-auto mb-3">
+                <div class="form-floating col-auto mb-3">
+                    <input type="date" class="form-control" id="txtEnd" name="txtEnd" placeholder="Fecha de final" required>
                     <label for="txtEnd" class="form-label">Fecha fin</label>
                 </div>
-                <div class="col-auto">
-                    <input type="date" class="form-control" id="txtEnd" name="txtEnd" placeholder="Fecha de final" required>   
-                </div>
+            </div>
+            <div class="row">
                 <div class="col-auto">
                     <button type="submit" class="btn btn-success">Buscar</button>
                 </div>
