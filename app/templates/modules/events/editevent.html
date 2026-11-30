@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+    <!-- <a href="{{url_for('Clients.index')}}"><i class='bx bx-arrow-back'></i>Volver a clientes</a> -->
+    <h3 class="fw-bold fs-4 my-3">Editar Evento</h3>
+    <form class="col-12 col-md-6" method="POST" action="#">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="eventid" value="{{ event[0] }}">
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtEvent" name="txtEvent" placeholder="Evento" value="{{ event[1] }}">
+            <label for="txtEvent" class="form-label" >Evento</label>
+        </div>
+        <div class="row g-2 align-items-center">
+            <div class="form-floating col-auto mb-3">
+                <input type="date" class="form-control" id="txtStart" name="txtStart" placeholder="Fecha de inicio" value="{{ event[2] }}">
+                <label for="txtStart" class="form-label">Fecha de inicio</label>
+            </div>
+            <div class="form-floating col-auto mb-3">
+                <input type="date" class="form-control" id="txtEnd" name="txtEnd" placeholder="Fecha de final" value="{{ event[3] }}">
+                <label for="txtEnd" class="form-label">Fecha de final</label>
+            </div>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="txtUbication" name="txtUbication" placeholder="Ubicacion" value="{{ event[4] }}">
+            <label for="txtUbication" class="form-label">Ubicacion</label>
+        </div>
+        <div class="form-floating mb-3">
+            <textarea class="form-control" id="txtDescription" name="txtDescription" placeholder="Descripcion" rows="10">{{ event[5] }}</textarea>
+            <label for="txtDescription" class="form-label">Descripcion</label>
+        </div>
+        <select class="form-select mb-3" id="slcClientid" name="slcClientid" aria-label="Default select example" required>
+            <option value="{{ event[6] }}" selected>{{ event[7] }}</option>
+            {% for row in clients %}
+                <option value="{{ row[0] }}">{{ row[1] }}</option>
+            {% endfor %}
+        </select>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-success">Actualizar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

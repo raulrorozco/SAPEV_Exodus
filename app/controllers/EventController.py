@@ -39,6 +39,27 @@ def NewEvent():
         clients = ClientService.getClients(db)
         return render_template('modules/events/newevent.html',clients=clients)
 
+@Events.route('/EditEvent', methods=['GET', 'POST'])
+def EditEvent():
+    if request.method == 'POST':
+        eventid = request.form['eventid']
+        event = Event(eventid,request.form['txtEvent'], request.form['txtStart'], request.form['txtEnd'],request.form['txtUbication'],request.form['txtDescription'],request.form['slcClientid'])
+        editedEvent = EventService.EditEvent(db, event)
+        if editedEvent:
+            flash('No fue posible actualizar el evento','alert-danger')
+        else:
+            flash('Evento actualizado correctamente','alert-success')
+        event = EventService.getEvent(db, eventid)
+        employees = EmployeeService.getEmployees(db)
+        activities = PayrollService.getActivity(db)
+        payroll = PayrollService.getPayrollByEvent(db,eventid)
+        return render_template('modules/events/eventdetail.html',event=event,employees=employees,activities=activities,payroll=payroll)
+    else:
+        eventid = request.args['eventid']
+        event = EventService.getEvent(db, eventid)
+        clients = ClientService.getClients(db)
+        return render_template('modules/events/editevent.html',clients=clients,event=event)
+
 @Events.route('/EventDetail', methods=['GET', 'POST'])
 def EventDetail():
     if request.method == 'POST':

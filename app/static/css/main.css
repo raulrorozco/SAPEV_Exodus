@@ -195,6 +195,10 @@ footer{
     margin-left: 260px;
 }
 
+footer a i{
+    font-size: 26px;
+}
+
 .card{
     background-color: #fff;
     transition: .4s;

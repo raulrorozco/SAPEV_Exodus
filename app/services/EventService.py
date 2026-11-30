@@ -61,3 +61,17 @@ class EventService():
                 return None
         except Exception as ex:
             raise Exception(ex)
+
+    @classmethod
+    def EditEvent(self, db,event):
+        try:
+            cursor = db.connection.cursor()
+            cursor.callproc('spEditEvent', (event.id,event.event,event.start,event.end,event.ubication,event.description,event.clientid,))
+            row = cursor.fetchall()
+            cursor.close()
+            if row:
+                return row
+            else:
+                return None
+        except Exception as ex:
+            raise Exception(ex)
