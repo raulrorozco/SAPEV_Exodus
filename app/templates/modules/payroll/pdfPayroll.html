@@ -65,6 +65,12 @@
                     </tr> 
                     {% endfor %}
                 </tbody>
+                <tfoot>
+                    <tr class="highlight">
+                        <th scope="row" colspan="3">Total</th>
+                        <td>{{ events|sum(attribute='pago') }}</td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
     </div>

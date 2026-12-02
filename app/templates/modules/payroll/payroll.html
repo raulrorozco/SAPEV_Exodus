@@ -19,7 +19,7 @@
             </div>
             <div class="row">
                 <div class="col-auto">
-                    <button type="submit" class="btn btn-success">Buscar</button>
+                    <button type="submit" class="btn btn-primary">Buscar</button>
                 </div>
             </div>
         </form>
@@ -65,17 +65,37 @@
                     </tr> 
                     {% endfor %}
                 </tbody>
+                <tfoot>
+                    <tr class="highlight">
+                        <th scope="row" colspan="4">Total</th>
+                        <td>{{ events|sum(attribute='pago') }}</td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
     </div>
     {% endfor %}
+    <div class="row mb-3">
+        <div class="col align-self-end">
+            <button type="button" class="btn btn-primary" id="btnPrint">Imprimir PDF</button>
+        </div>
+    </div>
+    {% else %}
+        {% if events %}
+        <div class="alert alert-info" role="alert">
+            No se han agregado empleados a ningun evento.
+        </div>
+        {% endif %}
+    {% endif %}
+    {% if events %}
+    <div class="horizontal-divider mb-3"></div>
     <div class="row">
         <form method="POST" action="{{ url_for('Payroll.addEmployeeEvent') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="txtStart" value="{{start}}">
             <input type="hidden" name="txtEnd" value="{{end}}">
             <div class="row align-items-center">
-                <div class="col-auto">
+                <div class="col-12 col-md-4">
                     <select class="form-select mb-3" id="slcEmployeeid" name="slcEmployeeid" aria-label="Seleccione empleado" required>
                         <option value="" selected>Seleccione empleado</option>
                         {% for row in employees %}
@@ -83,7 +103,7 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-auto">
+                <div class="col-12 col-md-4">
                     <select class="form-select mb-3" id="slcEventid" name="slcEventid" aria-label="Seleccione evento" required>
                         <option value="" selected>Seleccione evento</option>
                         {% for row in events %}
@@ -91,7 +111,7 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-auto">
+                <div class="col-12 col-md-4">
                     <select class="form-select mb-3" id="slcActivityid" name="slcActivityid" aria-label="Seleccione actividad" required>
                         <option value="" selected>Seleccione actividad</option>
                         {% for row in activities %}
@@ -99,10 +119,10 @@
                         {% endfor %}
                     </select>    
                 </div>
-                <div class="col-auto mb-3">
+                <div class="col-12 mb-3">
                         <textarea type="text" class="form-control" id="txtComments" name="txtComments" placeholder="Comentarios" rows="1"></textarea>
                 </div>
-                <div class="col-auto mb-3">
+                <div class="col-6 col-md-4 mb-3">
                         <input type="text" class="form-control" id="txtPay" name="txtPay" placeholder="Pago" required>
                 </div>
                 <div class="col-auto">
@@ -113,10 +133,9 @@
             </div>
         </form>
     </div>
-    <div class="row">
-        <div class="col align-self-end">
-            <button type="button" class="btn btn-primary" id="btnPrint">Imprimir PDF</button>
-        </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        No hay eventos para mostrar.
     </div>
     {% endif %}
 </div>
