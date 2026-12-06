@@ -3,6 +3,7 @@ from app.extensions import db
 from app.services.PayrollService import PayrollService
 from app.services.EventService import EventService
 from app.services.EmployeeService import EmployeeService
+from config import config
 import pdfkit 
 
 Payroll = Blueprint('Payroll', __name__)
@@ -25,7 +26,7 @@ def addEmployeeEvent():
     if request.method == 'POST':
         start= request.form['txtStart']
         end = request.form['txtEnd']
-        addedEmployeeEvent = PayrollService.NewPayroll(db, request.form['slcEventid'], request.form['slcEmployeeid'], request.form['slcActivityid'], request.form['txtComments'], request.form['txtPay'])
+        addedEmployeeEvent = PayrollService.NewPayroll(db, request.form['slcEventid'], request.form['slcEmployeeid'], request.form['slcActivityid'], request.form['txtComments'], request.form['txtPay'], request.form['txtAnticipo'])
         if addedEmployeeEvent:
             flash('No fue posible agregar el empleado al evento','alert-danger')
         else:
@@ -38,24 +39,22 @@ def addEmployeeEvent():
     else:
         return render_template('modules/payroll/payroll.html')
 
-@Payroll.route('/editPayroll',methods=['GET','POST'])
-def editPayroll():
+@Payroll.route('/editPayroll/<int:payrollid>/<string:start>/<string:end>',methods=['GET','POST'])
+def editPayroll(payrollid, start, end):
     if request.method == 'POST':
         payrollid = request.form['payrollid']
         eventid = request.form['eventid']
-        addedEmployeeEvent = PayrollService.EditPayroll(db, payrollid,eventid, request.form['slcEmployeeid'], request.form['slcActivityid'],request.form['txtComents'], request.form['txtPay'])
+        addedEmployeeEvent = PayrollService.EditPayroll(db, payrollid,eventid, request.form['slcEmployeeid'], request.form['slcActivityid'],request.form['txtComents'], request.form['txtPay'], request.form['txtAnticipo'])
         if addedEmployeeEvent:
             flash('No fue posible actualizar','alert-danger')
         else:
             flash('Actualizado correctamente','alert-success')
-        event = EventService.getEvent(db, eventid)
+        payroll = PayrollService.getPayrollByDate(db,start,end)
+        events = EventService.getEventByDate(db, start,end)
         employees = EmployeeService.getEmployees(db)
-        activities = PayrollService.getActivity(db)
-        payroll = PayrollService.getPayrollByEvent(db,eventid)
-        return render_template('modules/events/eventdetail.html',event=event,employees=employees,activities=activities,payroll=payroll)
-        # return render_template('modules/payroll/editpayroll.html')
+        activities = PayrollService.getActivity(db) 
+        return render_template('modules/payroll/payroll.html',payroll=payroll,start=start,end=end,events=events,employees=employees,activities=activities)
     else:
-        payrollid=request.args['payrollid']
         payroll= PayrollService.getPayrollByID(db,payrollid)
         employees = EmployeeService.getEmployees(db)
         activities = PayrollService.getActivity(db)
@@ -67,8 +66,8 @@ def pdfPayroll():
     end = request.args['end']
     payroll = PayrollService.getPayrollByDate(db,start,end)
     rendered = render_template('modules/payroll/pdfPayroll.html',payroll=payroll,start=start,end=end)
-    config = pdfkit.configuration(wkhtmltopdf=r'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe')
-    pdf = pdfkit.from_string(rendered,False,configuration=config)
+    configuration = pdfkit.configuration(wkhtmltopdf=config['WKHTMLTOPDF_PATH'])
+    pdf = pdfkit.from_string(rendered,False,configuration=configuration)
 
     response=make_response(pdf)
     response.headers['Content-Type'] = 'application/pdf'

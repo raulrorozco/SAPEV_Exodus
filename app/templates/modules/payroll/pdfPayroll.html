@@ -49,26 +49,38 @@
             <table class="table table-striped-columns">
                 <thead>
                     <tr class="highlight">
+                        <th scope="col">Fecha</th>
                         <th scope="col">Evento</th>
                         <th scope="col">Actividad</th>
                         <th scope="col">Comentarios</th>
                         <th scope="col">Pago</th>
+                        <th scope="col">Anticipo</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for row in events %}
                     <tr>
+                        <td scope="row">{{ row.fecha }}</td>
                         <td>{{ row.evento }}</td>
                         <td>{{ row.actividad }}</td>
                         <td>{{ row.comentarios }}</td>
                         <td>{{ row.pago }}</td>
+                        <td>{{ row.anticipo }}</td>
                     </tr> 
                     {% endfor %}
                 </tbody>
                 <tfoot>
-                    <tr class="highlight">
-                        <th scope="row" colspan="3">Total</th>
+                    <tr>
+                        <th scope="row" colspan="4">Subtotal</th>
                         <td>{{ events|sum(attribute='pago') }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" colspan="5">Anticipo</th>
+                        <td>{{ events|sum(attribute='anticipo') }}</td>
+                    </tr>
+                    <tr class="highlight">
+                        <th scope="row" colspan="4">Total</th>
+                        <td colspan="2">{{ events|sum(attribute='pago') - events|sum(attribute='anticipo') }}</td>
                     </tr>
                 </tfoot>
             </table>

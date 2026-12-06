@@ -64,7 +64,7 @@ def EditEvent():
 def EventDetail():
     if request.method == 'POST':
         eventid = request.form['eventid']
-        addedEmployeeEvent = PayrollService.NewPayroll(db, eventid, request.form['slcEmployeeid'], request.form['slcActivityid'],request.form['txtComents'], request.form['txtPay'])
+        addedEmployeeEvent = PayrollService.NewPayroll(db, eventid, request.form['slcEmployeeid'], request.form['slcActivityid'],request.form['txtComents'], request.form['txtPay'], request.form['txtAnticipo'])
         if addedEmployeeEvent:
             flash('No fue posible agregar empleado','alert-danger')
         else:
@@ -82,16 +82,22 @@ def EventDetail():
         payroll = PayrollService.getPayrollByEvent(db,eventid)
         return render_template('modules/events/eventdetail.html',event=event,employees=employees,activities=activities,payroll=payroll)
 
-# @Events.route('/addEmployeeEvent', methods=['GET','POST'])
-# def addEmployeeEvent():
-#     if request.method == 'POST':
-#         addedEmployeeEvent = PayrollService.NewPayroll(db, request.form['eventid'], request.form['slcEmployeeid'], request.form['slcActivityid'], request.form['txtPay'])
-#         if addedEmployeeEvent:
-#             flash('No fue posible agregar el evento','alert-danger')
-#             return render_template('modules/events/calendar.html')
-#         else:
-#             flash('Evento agregado correctamente','alert-success')
-#             return redirect(url_for('Events.index'))
-#     else:
-#         clients = ClientService.getClients(db)
-#         return render_template('modules/events/newevent.html',clients=clients)
+@Events.route('/editEventPayroll/<int:payrollid>',methods=['GET','POST'])
+def editEventPayroll(payrollid):
+    if request.method == 'POST':
+        eventid = request.form['eventid']
+        addedEmployeeEvent = PayrollService.EditPayroll(db, payrollid,eventid, request.form['slcEmployeeid'], request.form['slcActivityid'],request.form['txtComents'], request.form['txtPay'], request.form['txtAnticipo'])
+        if addedEmployeeEvent:
+            flash('No fue posible actualizar','alert-danger')
+        else:
+            flash('Actualizado correctamente','alert-success')
+        event = EventService.getEvent(db, eventid)
+        employees = EmployeeService.getEmployees(db)
+        activities = PayrollService.getActivity(db)
+        payroll = PayrollService.getPayrollByEvent(db,eventid)
+        return render_template('modules/events/eventdetail.html',event=event,employees=employees,activities=activities,payroll=payroll)
+    else:
+        payroll= PayrollService.getPayrollByID(db,payrollid)
+        employees = EmployeeService.getEmployees(db)
+        activities = PayrollService.getActivity(db)
+        return render_template('modules/events/editeventpayroll.html',payroll=payroll,employees=employees,activities=activities)

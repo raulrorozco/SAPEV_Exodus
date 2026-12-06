@@ -11,7 +11,7 @@
             <table class="table table-striped-columns">
                 <thead>
                     <tr class="highlight">
-                        <th scope="col">ID</th>
+                        <th scope="col" hidden>ID</th>
                         <th scope="col">Usuario</th>
                         <th scope="col">Nombre</th>
                         <th scope="col"></th>
@@ -22,7 +22,7 @@
                     {% if users %}
                     {% for row in users %}
                     <tr>
-                        <th scope="row">{{ row[0] }}</th>
+                        <th scope="row" hidden>{{ row[0] }}</th>
                         <td>{{ row[1] }}</td>
                         <td>{{ row[3] }}</td>
                         <td>

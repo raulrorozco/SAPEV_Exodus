@@ -9,7 +9,8 @@
             {{payroll[2]}}
         </h5>
         <div class="row g-4 align-items-center">
-            <div class="col-auto">
+            <div class="col-6">
+                <label for="slcEmployeeid">Empleado</label>
                 <select class="form-select mb-3" id="slcEmployeeid" name="slcEmployeeid" aria-label="Seleccione empleado" required>
                     <option value="{{payroll[3]}}" selected>{{payroll[4]}}</option>
                     {% for row in employees %}
@@ -17,7 +18,8 @@
                     {% endfor %}
                 </select>
             </div>
-            <div class="col-auto">
+            <div class="col-6">
+                <label for="slcActivityid">Actividad</label>
                 <select class="form-select mb-3" id="slcActivityid" name="slcActivityid" aria-label="Seleccione actividad" required>
                     <option value="{{payroll[5]}}" selected>{{payroll[6]}}</option>
                     {% for row in activities %}
@@ -25,15 +27,21 @@
                     {% endfor %}
                 </select>    
             </div>
-            <div class="col-auto mb-3">
-                <textarea type="text" class="form-control" id="txtComents" name="txtComents" placeholder="Comentarios" value="{{payroll[7]}}" rows="1"></textarea>
+            <div class="form-floating col-12 mb-3">
+                <textarea type="text" class="form-control" id="txtComents" name="txtComents" placeholder="Comentarios" rows="3">{{payroll[7]}}</textarea>
+                <label for="txtComents">Comentarios</label> 
             </div>
-            <div class="col-auto mb-3">
+            <div class="form-floating col-4 mb-3">
                 <input type="text" class="form-control" id="txtPay" name="txtPay" placeholder="Pago" value="{{payroll[8]}}">
+                <label for="txtPay">Pago</label>
+            </div>
+            <div class="form-floating col-4 mb-3">
+                <input type="text" class="form-control" id="txtAnticipo" name="txtAnticipo" placeholder="Anticipo" value="{{payroll[9]}}">
+                <label for="txtAnticipo">Anticipo</label>
             </div>
             <div class="col-auto">
                 <div class="mb-3">
-                    <button type="submit" class="btn btn-success">Agregar</button>
+                    <button type="submit" class="btn btn-success">Actualizar</button>
                 </div>
             </div>
         </div>

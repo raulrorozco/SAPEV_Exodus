@@ -24,30 +24,30 @@
     <div class="row">
         <div class="col-12 col-md-6">
             <h3 class="fw-bold fs-4 my-3">Eventos proximos</h3>
-            <table class="table table-striped-columns">
-                <thead>
-                    <tr class="highlight">
-                        <th scope="col">ID</th>
-                        <th scope="col">Evento</th>
-                        <th scope="col">Fecha</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% if events %}
-                        {% for row in events %}
-                        <tr>
-                            <th scope="row">{{ row[0] }}</th>
-                            <td>{{ row[1] }}</td>
-                            <td>{{ row[2] }}</td>
+            {% if events %}
+                <table class="table table-striped-columns">
+                    <thead>
+                        <tr class="highlight">
+                            <th scope="col" hidden>ID</th>
+                            <th scope="col">Evento</th>
+                            <th scope="col">Fecha</th>
                         </tr>
-                        {% endfor %}
-                    {% else %}
-                        <tr>
-                            <th scope="row">No hay eventos para mostrar</th>
-                        </tr>
-                    {% endif %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                            {% for row in events %}
+                            <tr>
+                                <th scope="row" hidden>{{ row[0] }}</th>
+                                <td>{{ row[1] }}</td>
+                                <td>{{ row[2] }}</td>
+                            </tr>
+                            {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    No se han agregado eventos para esta semana.
+                </div>
+            {% endif %}
         </div>
     </div>
 </div>

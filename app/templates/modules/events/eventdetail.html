@@ -27,9 +27,6 @@
                         <span class="fw-bold me-3">
                             {{event[3]}}
                         </span>
-                        <!-- <span class="bagde text-success me-2">
-                            Pagado
-                        </span> -->
                     </div>
                     <p class="card-text mb-2">
                         Descripcion:
@@ -42,14 +39,54 @@
         </div>
     </div>
     <div class="row">
+        <h5 class="mb-2 fw-bold">
+            Empleados
+        </h5>
+        {% if payroll %}
+        <div class="col-12">
+            <table class="table table-striped-columns">
+                <thead>
+                    <tr class="highlight">
+                        <th scope="col" hidden>ID</th>
+                        <th scope="col">Empleado</th>
+                        <th scope="col">Actividad</th>
+                        <th scope="col">Comentarios</th>
+                        <th scope="col">Pago</th>
+                        <th scope="col">Anticipo</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in payroll %}
+                    <tr>
+                        <td hidden>{{ row[0] }}</td>
+                        <td>{{ row[3] }}</td>
+                        <td>{{ row[5] }}</td>
+                        <td>{{ row[6] }}</td>
+                        <td>{{ row[7] }}</td>
+                        <td>{{ row[8] }}</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" href="{{ url_for('Events.editEventPayroll', payrollid=row[0]) }}" role="button">
+                                <span>Editar</span>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info" role="alert">
+            No se han agregado empleados a este evento.
+        </div>
+        {% endif %} 
+    </div>
+    <div class="row">
         <form method="POST" action="{{url_for('Events.EventDetail')}}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="eventid" id="eventid" value="{{event[0]}}">
-            <h5 class="mb-2 fw-bold">
-                Empleados
-            </h5>
-            <div class="row g-4 align-items-center">
-                <div class="col-auto">
+            <div class="row align-items-center">
+                <div class="col-6">
                     <select class="form-select mb-3" id="slcEmployeeid" name="slcEmployeeid" aria-label="Seleccione empleado" required>
                         <option value="" selected>Seleccione empleado</option>
                         {% for row in employees %}
@@ -57,7 +94,7 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-auto">
+                <div class="col-6">
                     <select class="form-select mb-3" id="slcActivityid" name="slcActivityid" aria-label="Seleccione actividad" required>
                         <option value="" selected>Seleccione actividad</option>
                         {% for row in activities %}
@@ -65,13 +102,19 @@
                         {% endfor %}
                     </select>    
                 </div>
-                <div class="col-auto mb-3">
-                        <textarea type="text" class="form-control" id="txtComents" name="txtComents" placeholder="Comentarios" rows="1"></textarea>
+                <div class="form-floating col-12 mb-3">
+                        <textarea type="text" class="form-control" id="txtComents" name="txtComents" placeholder="Comentarios" rows="3"></textarea>
+                        <label for="txtComents">Comentarios</label>
                 </div>
-                <div class="col-auto mb-3">
+                <div class="form-floating col-4 mb-3">
                         <input type="text" class="form-control" id="txtPay" name="txtPay" placeholder="Pago">
+                        <label for="txtPay">Pago</label>
                 </div>
-                <div class="col-auto">
+                <div class="form-floating col-4 mb-3">
+                        <input type="text" class="form-control" id="txtAnticipo" name="txtAnticipo" placeholder="Anticipo">
+                        <label for="txtAnticipo">Anticipo</label>
+                </div>
+                <div class="col-4">
                     <div class="mb-3">
                         <button type="submit" class="btn btn-success">Agregar</button>
                     </div>
@@ -79,61 +122,16 @@
             </div>
         </form>
     </div>
-    <div class="row">
-        <div class="col-12">
-            <table class="table table-striped-columns">
-                <thead>
-                    <tr class="highlight">
-                        <th scope="col">ID</th>
-                        <th scope="col">Empleado</th>
-                        <th scope="col">Actividad</th>
-                        <th scope="col">Comentarios</th>
-                        <th scope="col">Pago</th>
-                        <th scope="col"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% if payroll %}
-                        {% for row in payroll %}
-                        <tr>
-                            <th scope="row">{{ row[0] }}</th>
-                            <td>{{ row[3] }}</td>
-                            <td>{{ row[5] }}</td>
-                            <td>{{ row[6] }}</td>
-                            <td>{{ row[7] }}</td>
-                            <td>
-                                <a class="btn btn-primary" href="#" role="button">
-                                    <span>Editar</span>
-                                </a>
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    {% endif %}
-                </tbody>
-            </table>
-        </div>
-    </div>
 </div>
 {% endblock %}
 {% block CustomScripts %}
 <script>
-    const botones = document.querySelectorAll('.btn-primary');
     const card = document.querySelector('#cardEvent');
-
-    botones.forEach(boton => {
-        boton.addEventListener('click', function(evento) {
-        // .closest('tr') busca hacia arriba el elemento <tr> más cercano
-        const fila = evento.target.closest('tr');
-        let valorCelda = fila.cells[0].innerText;
-        window.location = "{{url_for('Payroll.editPayroll')}}?payrollid=" + valorCelda;
-        });
-    });
 
     card.addEventListener('click',function(){
         const eventid = document.querySelector('#eventid').value;
         window.location = "{{url_for('Events.EditEvent')}}?eventid=" + eventid;
     })
-
-
+    
 </script>
 {% endblock %}

@@ -24,19 +24,20 @@
             </div>
         </form>
     </div>
-    {% if payroll %}
-    <div class="horizontal-divider mb-3"></div>
-    
     <div class="row">
-        <div class="col">
+        <div class="col-6 col-md-3">
             <label class="col-form-label">Inicio:</label>
             <span id="dateStart">{{start}}</span>
         </div>
-        <div class="col">
+        <div class="col-6 col-md-3">
             <label class="col-form-label">Fin:</label>
             <span id="dateEnd">{{end}}</span>
         </div>
     </div>
+    {% if payroll %}
+    <div class="horizontal-divider mb-3"></div>
+    
+    
     {% for employee,events in payroll.items() %}
     <h5 class="mb-2 fw-bold">
         {{ employee}} {{ events[0].lastname}}
@@ -47,28 +48,44 @@
             <table class="table table-striped-columns">
                 <thead>
                     <tr class="highlight">
-                        <th scope="col">ID</th>
+                        <th scope="col" hidden>ID</th>
+                        <th scope="col">Fecha</th>
                         <th scope="col">Evento</th>
-                        <th scope="col">Actividad</th>
                         <th scope="col">Comentarios</th>
                         <th scope="col">Pago</th>
+                        <th scope="col">Anticipo</th>
+                        <th scope="col"></th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for row in events %}
                     <tr>
-                        <th scope="row">{{ row.id }}</th>
+                        <td hidden>{{ row.id }}</td>
+                        <td scope="row">{{ row.fecha }}</td>
                         <td>{{ row.evento }}</td>
-                        <td>{{ row.actividad }}</td>
                         <td>{{ row.comentarios }}</td>
                         <td>{{ row.pago }}</td>
+                        <td>{{ row.anticipo }}</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" href="{{ url_for('Payroll.editPayroll', payrollid=row.id,start=start,end=end) }}" role="button">
+                                <span>Editar</span>
+                            </a>
+                        </td>
                     </tr> 
                     {% endfor %}
                 </tbody>
                 <tfoot>
+                    <tr>
+                        <th scope="row" colspan="4">Subtotal</th>
+                        <td>{{ events|sum(attribute='pago') }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" colspan="5">Anticipo</th>
+                        <td>{{ events|sum(attribute='anticipo') }}</td>
+                    </tr>
                     <tr class="highlight">
                         <th scope="row" colspan="4">Total</th>
-                        <td>{{ events|sum(attribute='pago') }}</td>
+                        <td colspan="2">{{ events|sum(attribute='pago') - events|sum(attribute='anticipo') }}</td>
                     </tr>
                 </tfoot>
             </table>
@@ -124,6 +141,9 @@
                 </div>
                 <div class="col-6 col-md-4 mb-3">
                         <input type="text" class="form-control" id="txtPay" name="txtPay" placeholder="Pago" required>
+                </div>
+                <div class="col-6 col-md-4 mb-3">
+                        <input type="text" class="form-control" id="txtAnticipo" name="txtAnticipo" placeholder="Anticipo">
                 </div>
                 <div class="col-auto">
                     <div class="mb-3">

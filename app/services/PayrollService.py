@@ -24,7 +24,7 @@ class PayrollService():
             if rows:
                 lstPayroll = []
                 for row in rows:
-                    employee = (row[0],row[1],row[2],row[3],row[4],row[5],row[6],row[7])
+                    employee = (row[0],row[1],row[2],row[3],row[4],row[5],row[6],row[7],row[8])
                     lstPayroll.append(employee)
                 return lstPayroll
             else:
@@ -33,10 +33,10 @@ class PayrollService():
             raise Exception(ex)
 
     @classmethod
-    def NewPayroll(self, db,eventid,employeeid,activityid,comments,pay):
+    def NewPayroll(self, db,eventid,employeeid,activityid,comments,pay,anticipo):
         try:
             cursor = db.connection.cursor()
-            cursor.callproc('spNewPayroll', (eventid,employeeid,activityid,comments,pay,))
+            cursor.callproc('spNewPayroll', (eventid,employeeid,activityid,comments,pay,anticipo))
             row = cursor.fetchall()
             cursor.close()
             if row:
@@ -66,7 +66,9 @@ class PayrollService():
                             'evento':row[3],
                             'actividad':row[4],
                             'comentarios':row[5],
-                            'pago':row[6]
+                            'pago':row[6],
+                            'fecha':row[7],
+                            'anticipo':row[8]
                         }
                         lstEvents.append(event)
                         dictEmployeeEvents.update({employee:lstEvents})
@@ -77,7 +79,9 @@ class PayrollService():
                             'evento':row[3],
                             'actividad':row[4],
                             'comentarios':row[5],
-                            'pago':row[6]
+                            'pago':row[6],
+                            'fecha':row[7],
+                            'anticipo':row[8]
                         }
                         dictEmployeeEvents[employee].append(event)
                     lstEvents=[]
@@ -102,10 +106,10 @@ class PayrollService():
             raise Exception(ex)
 
     @classmethod
-    def EditPayroll(self, db,payrollid,eventid,employeeid,activityid,comments,pay):
+    def EditPayroll(self, db,payrollid,eventid,employeeid,activityid,comments,pay,anticipo):
         try:
             cursor = db.connection.cursor()
-            cursor.callproc('spEditPayroll', (payrollid,eventid,employeeid,activityid,comments,pay,))
+            cursor.callproc('spEditPayroll', (payrollid,eventid,employeeid,activityid,comments,pay,anticipo))
             row = cursor.fetchall()
             cursor.close()
             if row:
