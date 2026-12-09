@@ -58,7 +58,7 @@ def editPayroll(payrollid, start, end):
         payroll= PayrollService.getPayrollByID(db,payrollid)
         employees = EmployeeService.getEmployees(db)
         activities = PayrollService.getActivity(db)
-        return render_template('modules/payroll/editpayroll.html',payroll=payroll,employees=employees,activities=activities)
+        return render_template('modules/payroll/editpayroll.html',payroll=payroll,employees=employees,activities=activities,start=start,end=end)
 
 @Payroll.route('/pdfPayroll',methods=['GET'])
 def pdfPayroll():
@@ -74,4 +74,17 @@ def pdfPayroll():
     response.headers['Content-Disposition'] = 'atachment;filename=Nomina'+start+'_'+end+'.pdf'
 
     return response
+
+@Payroll.route('/deletePayroll/<int:id>/<string:start>/<string:end>',methods=['GET'])
+def deletePayroll(id, start, end):
+    deletedPayroll = PayrollService.deletePayroll(db,id)
+    if deletedPayroll:
+        flash('No fue posible eliminar','alert-info')
+    else:
+        flash('Registro eliminado','alert-danger')
+    payroll = PayrollService.getPayrollByDate(db,start,end)
+    events = EventService.getEventByDate(db, start,end)
+    employees = EmployeeService.getEmployees(db)
+    activities = PayrollService.getActivity(db) 
+    return render_template('modules/payroll/payroll.html',payroll=payroll,start=start,end=end,events=events,employees=employees,activities=activities)
 

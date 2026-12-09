@@ -39,11 +39,23 @@
                 <input type="text" class="form-control" id="txtAnticipo" name="txtAnticipo" placeholder="Anticipo" value="{{payroll[9]}}">
                 <label for="txtAnticipo">Anticipo</label>
             </div>
-            <div class="col-auto">
+            <div class="col-4">
                 <div class="mb-3">
                     <button type="submit" class="btn btn-success">Actualizar</button>
                 </div>
             </div>
+            <div class="row g-4 align-items-center">
+                <div class="col">
+                </div>
+                <div class="col ">
+                    <div class="mb-3">
+                        <a href="{{ url_for('Payroll.deletePayroll', id=payroll[0], start=start, end=end) }}" class="btn btn-outline-danger">Eliminar registro</a>
+                    </div>
+                </div>
+                <div class="col">
+                </div>
+            </div>
+            
         </div>
     </form>
 </div>
