@@ -76,15 +76,15 @@
                 </tbody>
                 <tfoot>
                     <tr>
-                        <th scope="row" colspan="4">Subtotal</th>
+                        <th scope="row" colspan="3">Subtotal</th>
                         <td>{{ events|sum(attribute='pago') }}</td>
                     </tr>
                     <tr>
-                        <th scope="row" colspan="5">Anticipo</th>
+                        <th scope="row" colspan="4">Anticipo</th>
                         <td>{{ events|sum(attribute='anticipo') }}</td>
                     </tr>
                     <tr class="highlight">
-                        <th scope="row" colspan="4">Total</th>
+                        <th scope="row" colspan="3">Total</th>
                         <td colspan="2">{{ events|sum(attribute='pago') - events|sum(attribute='anticipo') }}</td>
                     </tr>
                 </tfoot>

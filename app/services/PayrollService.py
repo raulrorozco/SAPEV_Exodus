@@ -119,4 +119,18 @@ class PayrollService():
         except Exception as ex:
             raise Exception(ex)
 
+    @classmethod
+    def deletePayroll(self, db,payrollid):
+        try:
+            cursor = db.connection.cursor()
+            cursor.callproc('spDeletePayroll', (payrollid,))
+            row = cursor.fetchall()
+            cursor.close()
+            if row:
+                return row
+            else:
+                return None
+        except Exception as ex:
+            raise Exception(ex)
+
     
